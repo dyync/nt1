@@ -2281,7 +2281,7 @@ def llm_prompt(*params):
             print(f'[llm_prompt] >> container_vllm_xoo_restart_response: {container_vllm_xoo_restart_response}')
             logging.info(f'[llm_prompt] >> container_vllm_xoo_restart_response: {container_vllm_xoo_restart_response}')
 
-            # time.sleep(20)
+            time.sleep(20)
 
 
 
@@ -3782,7 +3782,7 @@ if __name__ == "__main__":
                             print(f'[api] [llm_prompt] >> container_vllm_xoo_restart_response: {container_vllm_xoo_restart_response}')
                             logging.info(f'[api] [llm_prompt] >> container_vllm_xoo_restart_response: {container_vllm_xoo_restart_response}')
 
-                            # time.sleep(20)
+                            time.sleep(20)
 
 
 
