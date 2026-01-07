@@ -300,10 +300,10 @@ async def get_dataframes():
         
             
             
-            rows.append({                                
+            rows.append({        
+                "mem_util": gpu_info.get("mem_util", "0"),            
                 "ts": gpu_info.get("ts", "0"),
                 "name": gpu_info.get("name", "0"),
-                "mem_util": gpu_info.get("mem_util", "0"),
                 "timestamp": entry.get("timestamp", "0"),
                 "fan_speed": gpu_info.get("fan_speed", "0"),
                 "temperature": gpu_info.get("temperature", "0"),
@@ -2880,7 +2880,17 @@ def create_app():
         
         
         
-        
+
+        with gr.Accordion(("System Stats"), open=True) as acc_system_stats:
+            with gr.Accordion(("GPU information"), open=True) as acc_gpu_dataframe:
+                gpu_dataframe = gr.Dataframe()
+            with gr.Accordion(("Disk information"), open=False) as acc_disk_dataframe:
+                disk_dataframe = gr.Dataframe()
+            with gr.Accordion(("Pipeline information"), open=False, visible=False) as acc_vllm_dataframe:
+                vllm_dataframe = gr.Dataframe()
+            with gr.Accordion(("fish information"), open=False, visible=False) as acc_fish_dataframe:
+                fish_dataframe = gr.Dataframe()
+
         
         
         with gr.Tabs() as fun_tabs:
@@ -3187,16 +3197,6 @@ def create_app():
             [video_output,video_output_path]
         )
 
-
-        with gr.Accordion(("System Stats"), open=True) as acc_system_stats:
-            with gr.Accordion(("GPU information"), open=True) as acc_gpu_dataframe:
-                gpu_dataframe = gr.Dataframe()
-            with gr.Accordion(("Disk information"), open=False) as acc_disk_dataframe:
-                disk_dataframe = gr.Dataframe()
-            with gr.Accordion(("Pipeline information"), open=False, visible=False) as acc_vllm_dataframe:
-                vllm_dataframe = gr.Dataframe()
-            with gr.Accordion(("fish information"), open=False, visible=False) as acc_fish_dataframe:
-                fish_dataframe = gr.Dataframe()
 
 
 
