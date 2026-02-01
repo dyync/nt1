@@ -43,62 +43,6 @@ services:
       - redis
     restart: unless-stopped  
 
-  audio:
-    build:
-      context: ./audio
-    ports:
-      - "8000:8000"
-    networks:
-      - sys_net
-    container_name: container_audio
-    environment:
-      - AUDIO_IP=0.0.0.0
-      - AUDIO_PORT=8000
-      - REDIS_PORT=6379
-      - NVIDIA_VISIBLE_DEVICES=all
-    volumes:
-      - ./audio:/usr/src/app
-      - ./utils:/usr/src/app/utils    
-      - ../logs:/usr/src/app/logs
-      - /models:/models
-      - /tmp:/tmp
-    runtime: nvidia
-    depends_on:
-      - redis
-    restart: unless-stopped
-
-    
-  video:
-    build:
-      context: ./video
-    ports:
-      - "1376:1376"
-    networks:
-      - sys_net
-    container_name: container_video
-    environment:
-      - VIDEO_IP=0.0.0.0
-      - VIDEO_PORT=1376
-      - REDIS_PORT=6379
-      - NVIDIA_VISIBLE_DEVICES=0
-      - PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
-    volumes:
-      - ./video:/usr/src/app
-      - ./utils:/usr/src/app/utils    
-      - ../logs:/usr/src/app/logs
-      - /models:/models
-      - /tmp:/tmp
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: 1
-              capabilities: [gpu]
-    depends_on:
-      - redis
-    restart: unless-stopped
-
   vllm:
     build:
       context: ./vllm
@@ -129,44 +73,9 @@ services:
       "--model", "Qwen/Qwen2.5-1.5B-Instruct",
       "--port", "1370",
       "--tensor-parallel-size", "1",
-      "--gpu-memory-utilization", "0.7",  # Reduced from 0.85
+      "--gpu-memory-utilization", "0.7",
       "--max-model-len", "4096"
     ]
-
-  tr:
-    build:
-      context: ./tr
-    image: xoo4foo/tr22:latest
-    ports:
-      - "1379:1379"
-    networks:
-      - sys_net
-    container_name: container_tr
-    command: ["python", "app.py"]
-    volumes:
-      - ./tr:/usr/src/app
-      - ./trellisfiles:/usr/src/app/tr/app/TRELLIS
-      - ./video:/usr/src/app/video
-      - ./utils:/usr/src/app/utils
-      - ../logs:/usr/src/app/logs
-      - /models:/models
-      - /tmp:/tmp
-    shm_size: 8gb
-    environment:
-      - NVIDIA_VISIBLE_DEVICES=0
-      - CUDA_VISIBLE_DEVICES=0
-      - NCCL_DEBUG=INFO
-      - TR_IP=0.0.0.0
-      - TR_PORT=1379
-      - PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: 1
-              capabilities: [gpu]
-
 
   frontend:
     build:
