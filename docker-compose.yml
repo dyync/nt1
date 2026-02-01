@@ -116,7 +116,6 @@ services:
               capabilities: [gpu]
     depends_on:
       - redis
-      - tr
     restart: unless-stopped
 
 networks:
